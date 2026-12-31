@@ -1,0 +1,108 @@
+{
+  "project_id": "s5zc95nuv5",
+  "domain": "belleze.com",
+  "updated_at_utc": "2026-12-31T05:52:50Z",
+  "snapshots": [
+    {
+      "capture_date_utc": "2026-12-31",
+      "synced_at_utc": "2026-12-31T05:52:50Z",
+      "window_days": 3,
+      "summary": {
+        "human_sessions": 12867,
+        "bot_sessions": 4588,
+        "total_sessions_incl_bots": 17455,
+        "bot_share": 0.2628,
+        "distinct_users": 10145,
+        "mobile_human_share": 0.6486,
+        "site_script_error_pct": 0.7625,
+        "mobile_script_error_pct": 0.8646,
+        "pc_script_error_pct": 0.5617,
+        "total_script_errors": 52064,
+        "script_errors_per_session": 4.05,
+        "site_quickback_pct": 0.07,
+        "mobile_quickback_pct": 0.0929,
+        "pc_quickback_pct": 0.0271,
+        "total_quickbacks": 1713,
+        "site_dead_click_pct": 0.0128,
+        "mobile_dead_click_pct": 0.0157,
+        "pc_dead_click_pct": 0.0069,
+        "total_dead_clicks": 254,
+        "site_rage_click_pct": 0.0,
+        "total_rage_clicks": 0,
+        "site_error_click_pct": 0.013,
+        "mobile_error_click_pct": 0.017,
+        "pc_error_click_pct": 0.0051,
+        "total_error_clicks": 191,
+        "site_avg_scroll_depth": 0.3214,
+        "mobile_avg_scroll_depth": 0.3127,
+        "pc_avg_scroll_depth": 0.3376,
+        "site_active_time_sec": 36.4,
+        "site_total_time_sec": 98.0,
+        "mobile_active_time_sec": 37.0,
+        "mobile_total_time_sec": 100.0,
+        "pc_active_time_sec": 35.0,
+        "pc_total_time_sec": 94.0,
+        "canonical_pages_tracked": 601,
+        "matched_q4_pdps": 116,
+        "total_q4_pdps_tracked": 120
+      },
+      "by_device": [
+        {
+          "device": "Mobile",
+          "human_sessions": 8345,
+          "bot_sessions": 947,
+          "script_error_pct": 0.8646,
+          "quickback_pct": 0.0929,
+          "dead_click_pct": 0.0157,
+          "error_click_pct": 0.017,
+          "avg_scroll_depth": 0.3127,
+          "active_time_sec": 37.0
+        },
+        {
+          "device": "PC",
+          "human_sessions": 4317,
+          "bot_sessions": 1915,
+          "script_error_pct": 0.5617,
+          "quickback_pct": 0.0271,
+          "dead_click_pct": 0.0069,
+          "error_click_pct": 0.0051,
+          "avg_scroll_depth": 0.3376,
+          "active_time_sec": 35.0
+        },
+        {
+          "device": "Tablet",
+          "human_sessions": 198,
+          "bot_sessions": 24,
+          "script_error_pct": 0.8485,
+          "quickback_pct": 0.0455,
+          "dead_click_pct": 0.0202,
+          "error_click_pct": 0.0202,
+          "avg_scroll_depth": 0.3448,
+          "active_time_sec": 42.0
+        },
+        {
+          "device": "Email",
+          "human_sessions": 7,
+          "bot_sessions": 1,
+          "script_error_pct": 0.4286,
+          "quickback_pct": 0.0,
+          "dead_click_pct": 0.0,
+          "error_click_pct": 0.0,
+          "avg_scroll_depth": 0.1157,
+          "active_time_sec": 1.0
+        },
+        {
+          "device": "Other",
+          "human_sessions": 0,
+          "bot_sessions": 1701,
+          "script_error_pct": null,
+          "quickback_pct": null,
+          "dead_click_pct": null,
+          "error_click_pct": null,
+          "avg_scroll_depth": null,
+          "active_time_sec": null
+        }
+      ]
+    }
+  ]
+}

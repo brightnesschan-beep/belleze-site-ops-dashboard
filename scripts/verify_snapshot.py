@@ -25,8 +25,8 @@ def main() -> int:
         print(f"ERROR: Snapshot missing at {SNAP}", file=sys.stderr)
         return 1
     text = SNAP.read_text(encoding="utf-8")
-    if re.search(r"Bearer\s+[A-Za-z0-9._-]{16,}", text):
-        raise AssertionError("SECURITY FAILURE: Bearer token detected in snapshot!")
+    if re.search(r"Bearer\s+[A-Za-z0-9._-]{16,}", text) or re.search(r"eyJ[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{12,}", text):
+        raise AssertionError("SECURITY FAILURE: Bearer/JWT token detected in snapshot!")
     data = json.loads(text)
     check_no_nan(data)
 
@@ -55,13 +55,26 @@ def main() -> int:
     m2 = data["module2_pdp"]["q4_total"]
     print("\nModule 2 PDP (Q4):", m2["summary"])
     for p in m2["products"][:5]:
-        print(f"  - {p['title'][:45]:45s} | visits={p['visits']:5d} | orders={p['orders']:3d} | cvr={p['cvr']} | uplift=${p['potential_uplift_monthly']:,.0f}/mo | {p['quadrant']}")
+        cl = p.get("clarity") or {}
+        scr_str = f"{cl['avg_scroll_depth']*100:.1f}%" if cl.get("avg_scroll_depth") is not None else "—"
+        print(
+            f"  - {p['title'][:42]:42s} | visits={p['visits']:5d} | cvr={p['cvr']} | "
+            f"uplift=${p['potential_uplift_monthly']:,.0f}/mo | clarity_scr={scr_str}"
+        )
 
     m3 = data["module3_behavior"]
     print("\nModule 3 Behavior:")
     print("  Site Search:", m3["site_search"]["summary"])
     print("  Lighthouse:", m3["performance_cwv"]["lighthouse"][:1])
     print("  Slowest pages:", len(m3["performance_cwv"]["slowest_pages"]), "| Klaviyo flows:", len(m3["cart_and_checkout"]["klaviyo_recovery_flows"]))
+    cl_live = m3.get("clarity_live")
+    if cl_live:
+        cs = cl_live["summary"]
+        print(
+            f"  Clarity Live ({cl_live['project_id']}): human={cs['human_sessions']:,} bot={cs['bot_sessions']:,} "
+            f"| mob_js_err={cs['mobile_script_error_pct']*100:.2f}% | mob_qb={cs['mobile_quickback_pct']*100:.2f}% "
+            f"| mob_scr={cs['mobile_avg_scroll_depth']*100:.2f}% | matched_pdps={cs['matched_q4_pdps']}/{cs['total_q4_pdps_tracked']}"
+        )
 
     m4 = data["module4_campaigns"]
     print("\nModule 4 Campaigns:")

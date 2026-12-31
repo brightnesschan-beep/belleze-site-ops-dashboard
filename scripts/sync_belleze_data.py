@@ -2361,6 +2361,47 @@ def sync_all(output_path: Path) -> dict[str, Any]:
         "module4_campaigns": module4_campaigns,
     }
 
+    # Preserve live Microsoft Clarity telemetry if previously synced into the existing snapshot
+    if output_path.is_file():
+        try:
+            prev = json.loads(output_path.read_text(encoding="utf-8"))
+            prev_clarity = (prev.get("module3_behavior") or {}).get("clarity_live")
+            if prev_clarity and prev_clarity.get("status") == "CONNECTED":
+                snapshot["module3_behavior"]["clarity_live"] = prev_clarity
+                snapshot["module3_behavior"]["ux_friction"]["clarity_status"] = "CONNECTED"
+                snapshot["module3_behavior"]["ux_friction"]["clarity_project_id"] = prev_clarity.get("project_id")
+                snapshot["module3_behavior"]["ux_friction"]["clarity_synced_at_utc"] = prev_clarity.get("synced_at_utc")
+                snapshot["meta"]["clarity_synced_at_utc"] = prev_clarity.get("synced_at_utc")
+                for ds in snapshot["meta"].get("data_sources", []):
+                    if "Clarity" in str(ds.get("name") or ""):
+                        ds["name"] = "Microsoft Clarity 交互体验 API"
+                        ds["account"] = f"clarity:{prev_clarity.get('project_id')} (belleze.com)"
+                        ds["coverage"] = f"近72h 实时快照 ({prev_clarity.get('capture_date_utc')} 同步) + 每日历史归档"
+                        ds["status"] = "CONNECTED"
+                # Re-attach per-PDP clarity metrics by handle
+                by_h = {p.get("handle"): p for p in prev_clarity.get("top_pages", []) if p.get("handle")}
+                for wobj in snapshot.get("module2_pdp", {}).values():
+                    if isinstance(wobj, dict) and isinstance(wobj.get("products"), list):
+                        for prod in wobj["products"]:
+                            cp = by_h.get(str(prod.get("handle") or "").lower())
+                            if cp:
+                                prod["clarity"] = {
+                                    "sessions_72h": cp.get("sessions"),
+                                    "friction_sessions_72h": cp.get("friction_sessions"),
+                                    "script_error_pct": cp.get("script_error_pct"),
+                                    "quickback_pct": cp.get("quickback_pct"),
+                                    "dead_click_pct": cp.get("dead_click_pct"),
+                                    "error_click_pct": cp.get("error_click_pct"),
+                                    "avg_scroll_depth": cp.get("avg_scroll_depth"),
+                                    "active_time_sec": cp.get("active_time_sec"),
+                                    "friction_tags": cp.get("friction_tags") or [],
+                                    "friction_score": cp.get("friction_score"),
+                                    "cro_fix_hint": cp.get("cro_fix_hint"),
+                                    "mobile_metrics": cp.get("mobile_metrics"),
+                                }
+        except Exception:
+            pass
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
     size_kb = round(output_path.stat().st_size / 1024, 1)
